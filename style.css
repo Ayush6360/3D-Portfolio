@@ -120,14 +120,16 @@ body::before {
 }
 
 /* ---------- Hero ---------- */
-.hero { justify-content: center; align-items: flex-start; }
+.hero { padding-block: clamp(6rem, 12vh, 8rem); }
+.hero-content { width: 100%; }
+.hero-name { container-type: inline-size; }
 .hero-eyebrow {
   font-size: 0.8rem; letter-spacing: 0.3em; color: var(--accent);
   margin-bottom: 1.5rem;
 }
 .hero-title {
   font-family: 'Syne', sans-serif; font-weight: 800;
-  font-size: clamp(2.8rem, 12vw, 11rem); line-height: 0.92;
+  font-size: min(13.5cqw, 11rem); line-height: 0.92;
   text-transform: uppercase; letter-spacing: -0.02em;
 }
 .hero-title .line { display: block; overflow: hidden; }
@@ -299,28 +301,29 @@ body::before {
 /* Particle portrait */
 .hero-portrait {
   display: block;
-  width: min(36vw, 32rem);
+  width: min(100%, 34rem, 56svh);
   height: auto;
   aspect-ratio: 1;
-  align-self: center;
+  justify-self: center;
 }
 .hero-portrait[hidden] { display: none; }
 
-.hero:has(.hero-portrait:not([hidden])) {
+.hero-content:has(.hero-portrait:not([hidden])) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 5rem);
   align-items: center;
-  gap: 2rem;
 }
-.hero:has(.hero-portrait:not([hidden])) .hero-title {
-  font-size: clamp(3rem, 9vw, 10rem);
-}
+.hero-content > :not(.hero-portrait) { grid-column: 1; }
+.hero-content .hero-portrait { grid-area: 2 / 2; }
+
 @media (max-width: 760px) {
-  .hero:has(.hero-portrait:not([hidden])) {
+  .hero-content:has(.hero-portrait:not([hidden])) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-portrait {
-    width: min(72vw, 20rem);
-    justify-self: center;
+  .hero-content .hero-portrait {
+    grid-area: auto;
+    width: min(76%, 20rem);
+    margin-top: 1rem;
   }
 }
