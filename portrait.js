@@ -10,7 +10,7 @@ photo.addEventListener('load', () => {
   portrait.height = size;
 
   // Fit the transparent cutout without trimming the shoulders.
-  const scale = size * 0.9 / Math.max(photo.naturalWidth, photo.naturalHeight);
+  const scale = size * 0.94 / Math.max(photo.naturalWidth, photo.naturalHeight);
   const imageWidth = photo.naturalWidth * scale;
   const imageHeight = photo.naturalHeight * scale;
   const imageTop = (size - imageHeight) / 2;

@@ -301,7 +301,7 @@ body::before {
 /* Particle portrait */
 .hero-portrait {
   display: block;
-  width: min(100%, 34rem, 56svh);
+  width: min(100%, 38rem, 62svh);
   height: auto;
   aspect-ratio: 1;
   justify-self: center;
@@ -323,7 +323,7 @@ body::before {
   }
   .hero-content .hero-portrait {
     grid-area: auto;
-    width: min(76%, 20rem);
+    width: min(82%, 22rem);
     margin-top: 1rem;
   }
 }
