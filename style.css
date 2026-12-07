@@ -295,3 +295,32 @@ body::before {
 
 /* ---------- Reveal helpers ---------- */
 .reveal { opacity: 0; transform: translateY(30px); }
+
+/* Particle portrait */
+.hero-portrait {
+  display: block;
+  width: min(36vw, 32rem);
+  height: auto;
+  aspect-ratio: 1;
+  align-self: center;
+}
+.hero-portrait[hidden] { display: none; }
+
+.hero:has(.hero-portrait:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+}
+.hero:has(.hero-portrait:not([hidden])) .hero-title {
+  font-size: clamp(3rem, 9vw, 10rem);
+}
+@media (max-width: 760px) {
+  .hero:has(.hero-portrait:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-portrait {
+    width: min(72vw, 20rem);
+    justify-self: center;
+  }
+}
